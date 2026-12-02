@@ -1366,7 +1366,7 @@ function zodiacGame(root){
     box={x:10,y:92,w:W-20,h:H-92-58};RAD=ZOD.map((_,l)=>box.w*.043*Math.pow(1.205,l));MINI.r=Math.min(13,(W-24)/12/2-1)};
   fit();
   let best=0;try{best=+localStorage.getItem("zodbest")||0}catch(e){}
-  const rnd=()=>{const p=Math.random();return p<.3?0:p<.55?1:p<.75?2:p<.9?3:4};
+  const rnd=()=>{const p=Math.random();return p<.34?0:p<.62?1:p<.85?2:3};
   window.__zod=()=>st;
   let st;const reset=()=>{st={balls:[],cur:rnd(),next:rnd(),aim:W/2,cool:0,score:0,over:false,danger:0,t:0,fx:[],maxL:0,done:false}};reset();
   const LINE=()=>box.y+box.h*.16;
@@ -1424,7 +1424,7 @@ function zodiacGame(root){
     ctx.textAlign="right";ctx.fillStyle=INK;ctx.font=`20px ${FONT}`;ctx.fillText(L.next,W-62,14);
     zPut(ctx,st.next,W-30,42,19);
     // 하단 진화 순서
-    const y=H-30,gap=(W-24)/12;ZOD.forEach((_,l)=>zPut(ctx,l,12+gap*l+gap/2,y,MINI.r,l<=Math.max(st.maxL,4)?1:.35));
+    const y=H-30,gap=(W-24)/12;ZOD.forEach((_,l)=>zPut(ctx,l,12+gap*l+gap/2,y,MINI.r,l<=Math.max(st.maxL,3)?1:.35));
     if(st.balls.length===0&&!st.over){ctx.fillStyle="rgba(28,28,28,.55)";ctx.font=`19px ${FONT}`;ctx.textAlign="center";wrap(L.how,W/2,box.y+box.h*.45,box.w-40,24)}
     if(st.done&&st.doneT<1.6){ctx.fillStyle="#e53935";ctx.font=`700 34px ${FONT}`;ctx.textAlign="center";ctx.fillText(L.done,W/2,box.y+box.h*.35)}
     if(st.over){ctx.fillStyle="rgba(255,246,228,.82)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle=INK;ctx.font=`700 40px ${FONT}`;ctx.fillText(L.over,W/2,H*.36);ctx.font=`28px ${FONT}`;ctx.fillText(`${L.score} ${st.score}`,W/2,H*.36+56);ctx.fillStyle="#7a6a55";ctx.font=`22px ${FONT}`;ctx.fillText(`${L.best} ${best}`,W/2,H*.36+92);ctx.fillStyle=INK;ctx.fillText(L.again,W/2,H*.36+140)}
