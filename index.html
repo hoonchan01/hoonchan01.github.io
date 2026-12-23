@@ -1182,7 +1182,7 @@ const win=document.getElementById("win"),wb=document.getElementById("wbody"),wt=
 let stack=[],opener=null,curApp=null;
 function show(){if(gameStop)gameStop();const v=stack[stack.length-1];wt.textContent=v.title;wb.className="body "+(v.cls||"view");wb.innerHTML=v.html;wb.scrollTop=0;backB.classList.toggle("on",stack.length>1);if(v.after)v.after(wb);if(typeof mpFollow==="function")mpFollow(450)}
 function push(v){stack.push(v);show()}
-function back(){if(stack.length>1){stack.pop();show()}else closeWin()}
+function back(){try{const f=document.querySelector("#wbody iframe");if(f&&f.contentWindow&&typeof f.contentWindow.hansuBack==="function"&&f.contentWindow.hansuBack())return}catch(e){}if(stack.length>1){stack.pop();show()}else closeWin()}
 backB.addEventListener("click",back);
 function openApp(k,from){
   curApp=k;opener=from||null;

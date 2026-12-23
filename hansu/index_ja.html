@@ -755,6 +755,7 @@ const boot=d=>{$('previewNote').hidden=true;
     let guest=false;try{guest=localStorage.getItem('kg_guest')==='1'}catch(e){}
   await enterApp();if(d&&d.cur)cur=d.cur});
  netReady=loadNet().then(()=>{if(!$('vPlay').hidden)pstat('エンジン準備完了。場所を選んでから着手を押してください。')}).catch(err=>{$('ltext').textContent='エンジンを読み込めませんでした: '+err.message})};
+window.hansuBack=()=>{const v=views.find(x=>!$(x).hidden);const id={vLevel:'bBack1',vOpp:'bBackOpp',vList:'bBack2',vKibo:'bBack3',vTsList:'bBack4',vTs:'bBack5',vLesList:'bBack6',vLes:'bBack7',vPlay:'homeLink'}[v];if(!id)return false;$(id).click();return true};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
